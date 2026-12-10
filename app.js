@@ -22,6 +22,10 @@
     return `https://drive.google.com/file/d/${fileId}/view`;
   }
 
+  function driveEmbedPreview(fileId) {
+    return `https://drive.google.com/file/d/${fileId}/preview`;
+  }
+
   // =========================================================================
   // 1. STARFIELD CANVAS BACKGROUND
   // =========================================================================
@@ -476,7 +480,27 @@
     const termTabs = document.querySelectorAll('[data-res-term]');
     const slidesGrid = document.getElementById('slidesGrid');
     const slidesSubtitle = document.getElementById('slidesTermSubtitle');
+    const slidesPreviewStage = document.getElementById('slidesPreviewStage');
+    const slidesPreviewTitle = document.getElementById('slidesPreviewTitle');
+    const slidesPreviewFrame = document.getElementById('slidesPreviewFrame');
+    const slidesPreviewDownload = document.getElementById('slidesPreviewDownload');
+    const btnExpandSlidePreview = document.getElementById('btnExpandSlidePreview');
+
     const wsGrid = document.getElementById('worksheetGrid');
+    const wsPreviewStage = document.getElementById('worksheetPreviewStage');
+    const wsPreviewTitle = document.getElementById('worksheetPreviewTitle');
+    const wsPreviewFrame = document.getElementById('worksheetPreviewFrame');
+    const wsPreviewDownload = document.getElementById('worksheetPreviewDownload');
+    const btnExpandWsPreview = document.getElementById('btnExpandWorksheetPreview');
+
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfModalBackdrop = document.getElementById('pdfModalBackdrop');
+    const pdfModalClose = document.getElementById('pdfModalClose');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+    const pdfModalFrame = document.getElementById('pdfModalFrame');
+    const pdfModalDownload = document.getElementById('pdfModalDownload');
+    const pdfModalOpenTab = document.getElementById('pdfModalOpenTab');
+
     const videoGrid = document.getElementById('videoPlaceholderGrid');
     const subtitle = document.getElementById('resourceTermSubtitle');
     const folderBtn = document.getElementById('resourceDriveFolderBtn');
@@ -487,17 +511,70 @@
     let qIndex = 0;
     let score = 0;
     let answered = false;
+    let activeSlideItem = null;
+    let activeWsItem = null;
 
-    function renderCardList(items, primaryOpenLabel) {
-      return items
-        .map((item) => {
+    function openPdfModal(item) {
+      if (!pdfModal || !item || !item.fileId) return;
+      if (pdfModalTitle) pdfModalTitle.textContent = item.title;
+      if (pdfModalFrame) pdfModalFrame.src = driveEmbedPreview(item.fileId);
+      if (pdfModalDownload) pdfModalDownload.href = drivePdfDownload(item.fileId);
+      if (pdfModalOpenTab) pdfModalOpenTab.href = driveFilePreview(item.fileId);
+      pdfModal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePdfModal() {
+      if (!pdfModal) return;
+      pdfModal.setAttribute('hidden', '');
+      if (pdfModalFrame) pdfModalFrame.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    pdfModalClose?.addEventListener('click', closePdfModal);
+    pdfModalBackdrop?.addEventListener('click', closePdfModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pdfModal && !pdfModal.hasAttribute('hidden')) closePdfModal();
+    });
+
+    btnExpandSlidePreview?.addEventListener('click', () => openPdfModal(activeSlideItem));
+    btnExpandWsPreview?.addEventListener('click', () => openPdfModal(activeWsItem));
+
+    function setInlinePreview(kind, item, gridEl) {
+      const stage = kind === 'slide' ? slidesPreviewStage : wsPreviewStage;
+      const titleEl = kind === 'slide' ? slidesPreviewTitle : wsPreviewTitle;
+      const frameEl = kind === 'slide' ? slidesPreviewFrame : wsPreviewFrame;
+      const dlEl = kind === 'slide' ? slidesPreviewDownload : wsPreviewDownload;
+
+      if (!item || !item.fileId) {
+        if (stage) stage.setAttribute('hidden', '');
+        return;
+      }
+
+      if (kind === 'slide') activeSlideItem = item;
+      else activeWsItem = item;
+
+      if (stage) stage.removeAttribute('hidden');
+      if (titleEl) titleEl.textContent = `${item.unit} • ${item.title}`;
+      if (frameEl) frameEl.src = driveEmbedPreview(item.fileId);
+      if (dlEl) dlEl.href = drivePdfDownload(item.fileId);
+
+      gridEl?.querySelectorAll('.worksheet-card').forEach((card) => {
+        card.classList.toggle('is-previewing', card.dataset.fileId === item.fileId);
+      });
+    }
+
+    function renderInteractiveList(items, kind, gridEl) {
+      if (!gridEl) return;
+      gridEl.innerHTML = items
+        .map((item, idx) => {
           const buttons = item.fileId
-            ? `<a href="${driveFilePreview(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">${primaryOpenLabel}</a>
-               <a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">⬇️ ดาวน์โหลด PDF</a>`
+            ? `<button type="button" class="btn btn-sm btn-primary" data-preview-idx="${idx}">👁️ ดูตัวอย่าง</button>
+               <a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">⬇️ ดาวน์โหลด</a>`
             : `<a href="${item.folderUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">📂 เปิดโฟลเดอร์ Drive</a>`;
 
           return `
-            <article class="worksheet-card">
+            <article class="worksheet-card" data-file-id="${item.fileId || ''}">
               <div>
                 <div class="ws-top">
                   <span class="ws-unit">${item.unit}</span>
@@ -510,41 +587,29 @@
             </article>`;
         })
         .join('');
+
+      gridEl.querySelectorAll('[data-preview-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = items[Number(btn.dataset.previewIdx)];
+          if (!item) return;
+          setInlinePreview(kind, item, gridEl);
+          const stage = kind === 'slide' ? slidesPreviewStage : wsPreviewStage;
+          stage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      const firstPdf = items.find((i) => i.fileId);
+      setInlinePreview(kind, firstPdf || null, gridEl);
     }
 
     function renderResources(term) {
       const data = RESOURCES_BY_TERM[term];
       if (slidesSubtitle) slidesSubtitle.textContent = data.slidesSubtitle;
-      if (slidesGrid) {
-        slidesGrid.innerHTML = renderCardList(data.slides || [], '👁️ เปิดสไลด์ดู');
-      }
+      renderInteractiveList(data.slides || [], 'slide', slidesGrid);
 
       if (subtitle) subtitle.textContent = data.subtitle;
       if (folderBtn) folderBtn.href = data.folderUrl;
-
-      if (wsGrid) {
-        wsGrid.innerHTML = (data.worksheets || [])
-          .map((item) => {
-            const buttons = item.fileId
-              ? `<a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">⬇️ ดาวน์โหลด PDF</a>
-                 <a href="${driveFilePreview(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">👁️ เปิดดู</a>`
-              : `<a href="${item.folderUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">📂 เปิดโฟลเดอร์ Drive</a>`;
-
-            return `
-              <article class="worksheet-card">
-                <div>
-                  <div class="ws-top">
-                    <span class="ws-unit">${item.unit}</span>
-                    <span class="ws-type">${item.type}</span>
-                  </div>
-                  <h4>${item.title}</h4>
-                  <p>${item.desc}</p>
-                </div>
-                <div class="ws-actions">${buttons}</div>
-              </article>`;
-          })
-          .join('');
-      }
+      renderInteractiveList(data.worksheets || [], 'worksheet', wsGrid);
 
       if (videoGrid) {
         videoGrid.innerHTML = data.videos
