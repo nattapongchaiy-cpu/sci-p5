@@ -436,7 +436,7 @@
         <div class="glass-panel panel-pad resource-block">
           <div class="block-header">
             <div>
-              <h3>🖥️ สไลด์การสอนประกอบบทเรียน (PDF Google Drive)</h3>
+              <h3>🖥️ สไลด์การสอนประกอบบทเรียน (ดูตัวอย่างบนหน้าเว็บได้ทันที)</h3>
               <p id="slidesTermSubtitle">สไลด์สรุปเนื้อหาประกอบการสอนสำหรับทบทวนบทเรียน</p>
             </div>
             <a href="https://drive.google.com/drive/folders/1ixzWVilCnMzzP6d7Ve4INs27aq6izLiM" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
@@ -445,13 +445,30 @@
           </div>
 
           <div class="worksheet-grid" id="slidesGrid"></div>
+
+          <!-- กล่องแสดงตัวอย่างสไลด์บนหน้าเว็บ -->
+          <div class="inline-preview-stage" id="slidesPreviewStage">
+            <div class="preview-stage-bar">
+              <div class="preview-stage-title">
+                <span>🖥️</span>
+                <strong id="slidesPreviewTitle">กำลังโหลดตัวอย่างสไลด์...</strong>
+              </div>
+              <div class="preview-stage-actions">
+                <button type="button" class="btn btn-sm btn-ghost" id="btnExpandSlidePreview">⛶ ขยายเต็มจอ</button>
+                <a id="slidesPreviewDownload" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">⬇️ ดาวน์โหลด PDF</a>
+              </div>
+            </div>
+            <div class="preview-iframe-box">
+              <iframe id="slidesPreviewFrame" title="ตัวอย่างสไลด์การสอน" src="about:blank" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
         </div>
 
         <!-- 3.2 ใบงาน PDF ดาวน์โหลดตรงจาก Google Drive -->
         <div class="glass-panel panel-pad resource-block">
           <div class="block-header">
             <div>
-              <h3>📄 ดาวน์โหลดใบงานและเอกสารประกอบการเรียน (PDF Google Drive)</h3>
+              <h3>📄 ใบงานและเอกสารประกอบการเรียน (ดูตัวอย่าง &amp; ดาวน์โหลด PDF)</h3>
               <p id="resourceTermSubtitle">สื่อการสอนและเอกสารประกอบการเรียน ภาคเรียนที่ 1 (หน่วยที่ 1–4)</p>
             </div>
             <a id="resourceDriveFolderBtn" href="https://drive.google.com/drive/folders/1opUmhhnqaBskNzM35hJ9u2xiMcaSlTq8" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
@@ -460,6 +477,23 @@
           </div>
 
           <div class="worksheet-grid" id="worksheetGrid"></div>
+
+          <!-- กล่องแสดงตัวอย่างใบงานบนหน้าเว็บ -->
+          <div class="inline-preview-stage" id="worksheetPreviewStage">
+            <div class="preview-stage-bar">
+              <div class="preview-stage-title">
+                <span>📄</span>
+                <strong id="worksheetPreviewTitle">กำลังโหลดตัวอย่างใบงาน...</strong>
+              </div>
+              <div class="preview-stage-actions">
+                <button type="button" class="btn btn-sm btn-ghost" id="btnExpandWorksheetPreview">⛶ ขยายเต็มจอ</button>
+                <a id="worksheetPreviewDownload" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">⬇️ ดาวน์โหลด PDF</a>
+              </div>
+            </div>
+            <div class="preview-iframe-box">
+              <iframe id="worksheetPreviewFrame" title="ตัวอย่างใบงาน PDF" src="about:blank" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
         </div>
 
         <!-- 3.2 เกมการเรียนรู้สำหรับทบทวนความรู้ -->
@@ -729,6 +763,24 @@
       <span>📡</span><small>ติดต่อ</small>
     </a>
   </nav>
+
+  <!-- PDF Fullscreen Preview Modal -->
+  <div id="pdfModal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-backdrop" id="pdfModalBackdrop"></div>
+    <div class="pdf-modal-dialog glass-panel">
+      <div class="pdf-modal-header">
+        <h3 id="pdfModalTitle">ตัวอย่างเอกสาร PDF</h3>
+        <div class="pdf-modal-actions">
+          <a id="pdfModalDownload" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">⬇️ ดาวน์โหลด PDF</a>
+          <a id="pdfModalOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">↗️ เปิดแท็บใหม่</a>
+          <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="ปิดหน้าต่าง">✕</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe id="pdfModalFrame" title="แสดงตัวอย่างเอกสาร PDF" src="about:blank" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- Score Data (Term 2) + App Logic -->
   <script src="data.js"></script>
