@@ -3,256 +3,734 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบตรวจสอบการส่งงานและคะแนนเก็บ | วิทยาศาสตร์ ป.5 เทอม 2/2569</title>
+  <title>ห้องเรียนวิทยาศาสตร์ ป.5 by ครูนัท | ภารกิจสำรวจอวกาศ</title>
+  <meta name="description" content="เว็บไซต์การเรียนรู้วิชาวิทยาศาสตร์และเทคโนโลยี ชั้นประถมศึกษาปีที่ 5 โดยครูนัฐ (นายนัฐพงษ์ ไชยชาติ) โรงเรียนวัดสุทธาวาส ครบทั้งคำอธิบายรายวิชา ใบงาน เกมทบทวนความรู้ และระบบเช็กคะแนนออนไลน์" />
 
-  <!-- Google Font: Sarabun -->
+  <!-- Google Fonts: Kanit & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Sarabun', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- SweetAlert2 -->
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="font-sans text-slate-800 antialiased min-h-screen flex flex-col">
+<body>
+  <!-- Animated Starfield Background -->
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <div class="nebula-glow nebula-1" aria-hidden="true"></div>
+  <div class="nebula-glow nebula-2" aria-hidden="true"></div>
 
-  <!-- Loading Overlay -->
-  <div id="loadingOverlay" class="loading-overlay no-print" aria-live="polite" role="status">
-    <div class="loading-box sheen-card">
-      <div class="loading-orbit">
-        <span class="loading-rocket">🚀</span>
-        <div class="loading-ring"></div>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#section-home" class="brand">
+        <span class="brand-badge" aria-hidden="true">🚀</span>
+        <div class="brand-text">
+          <span class="brand-title">ห้องเรียนวิทยาศาสตร์ ป.5</span>
+          <span class="brand-sub">by ครูนัท • Space Explorer Mission</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="เมนูหลัก">
+        <a href="#section-home" class="nav-link active" data-section="section-home">หน้าแรก</a>
+        <a href="#section-curriculum" class="nav-link" data-section="section-curriculum">คำอธิบายรายวิชา</a>
+        <a href="#section-resources" class="nav-link" data-section="section-resources">คลังสื่อ &amp; ใบงาน</a>
+        <a href="#section-scores" class="nav-link" data-section="section-scores">ตรวจงาน &amp; เช็กคะแนน</a>
+        <a href="#section-contact" class="nav-link" data-section="section-contact">ศูนย์สื่อสาร</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#section-scores" class="btn btn-sm btn-glow">📊 เช็กคะแนน</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <h3 class="text-lg font-bold text-indigo-950 mt-3" id="loadingTitle">กำลังเตรียมข้อมูลคะแนน...</h3>
-      <p class="text-sm text-slate-600 mt-1" id="loadingSubtitle">โปรดรอสักครู่ ระบบกำลังโหลดข้อมูลวิทยาศาสตร์ ป.5 ✨</p>
     </div>
-  </div>
 
-  <!-- Header -->
-  <header class="topbar no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-      <div class="glass-header sheen-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 px-5 py-4">
-        <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-400 flex items-center justify-center text-3xl shadow-lg shadow-indigo-500/30 shrink-0 float-slow" aria-hidden="true">
-            🚀
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-xl sm:text-2xl font-extrabold text-indigo-950 tracking-tight leading-snug">
-                ระบบตรวจสอบการส่งงานและคะแนนเก็บ
-              </h1>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-400 text-white shadow-sm">
-                ✨ ป.5 เทอม 2/2569
-              </span>
-            </div>
-            <p class="text-sm text-slate-600 font-medium mt-0.5" id="appSubtitle">
-              🧪 วิชาวิทยาศาสตร์ ป.5 • แหล่งน้ำ 💧 ดาวบนท้องฟ้า 🌟 สิ่งมีชีวิต 🌿
-            </p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-indigo-50/90 text-indigo-900 border border-indigo-200/80 shadow-sm" id="updatedAtBadge">
-            🕒 อัปเดตล่าสุด: -
-          </span>
-          <button type="button" class="soft-btn soft-btn-sync" id="btnLiveSync" title="ดึงข้อมูลล่าสุดจาก Google Sheets">
-            <span>🔄</span>
-            <span>ซิงก์ออนไลน์</span>
-          </button>
-          <a class="soft-btn soft-btn-sheet" id="btnOpenSheet" href="#" target="_blank" rel="noopener noreferrer">
-            <span>📊</span>
-            <span>เปิด Google Sheets</span>
-          </a>
-        </div>
-      </div>
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#section-home" class="mobile-nav-link">🏠 ส่วนที่ 1: หน้าแรก &amp; แนะนำรายวิชา</a>
+      <a href="#section-curriculum" class="mobile-nav-link">📘 ส่วนที่ 2: คำอธิบายรายวิชา &amp; ตัวชี้วัด</a>
+      <a href="#section-resources" class="mobile-nav-link">🛰️ ส่วนที่ 3: คลังสื่อ ใบงาน &amp; เกมทบทวน</a>
+      <a href="#section-scores" class="mobile-nav-link">📊 ส่วนที่ 4: ระบบตรวจงาน &amp; เช็กคะแนน</a>
+      <a href="#section-contact" class="mobile-nav-link">📡 ส่วนที่ 5: ศูนย์สื่อสาร &amp; ติดต่อครูนัฐ</a>
     </div>
   </header>
 
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3 pb-12 flex-1 relative z-10">
-    <!-- Mode Switcher -->
-    <nav class="flex justify-center sm:justify-start mb-5 no-print" role="tablist" aria-label="โหมดการใช้งาน">
-      <div class="glass-tabs inline-flex flex-wrap gap-2 p-1.5 w-full sm:w-auto">
-        <button type="button" class="mode-tab active flex-1 sm:flex-initial" data-mode="student" role="tab" aria-selected="true">
-          🧑‍🚀 ตรวจสอบรายบุคคล (นักเรียน / ผู้ปกครอง)
-        </button>
-        <button type="button" class="mode-tab flex-1 sm:flex-initial" data-mode="teacher" role="tab" aria-selected="false">
-          👩‍🏫 ภาพรวมทั้งห้อง (สำหรับครูผู้สอน)
-        </button>
-      </div>
-    </nav>
+  <main>
+    <!-- ================================================================
+         ส่วนที่ 1: หน้าแรกและแนะนำรายวิชา
+         ================================================================ -->
+    <section id="section-home" class="section hero-section">
+      <div class="container">
+        <div class="hero-card glass-panel">
+          <div class="hero-bg-wrap" aria-hidden="true">
+            <img src="assets/astronaut-hero.jpg" alt="" class="hero-bg-img" />
+            <div class="hero-bg-overlay"></div>
+          </div>
 
-    <!-- MODE 1: STUDENT / PARENT LOOKUP -->
-    <section id="studentMode" class="mode-panel active space-y-5">
-      <div class="glass-card sheen-card no-print">
-        <div class="topic-banner banner-search px-5 sm:px-6 py-4 rounded-t-[20px]">
-          <div class="flex items-center gap-3">
-            <span class="text-2xl sm:text-3xl drop-shadow-sm">🔭</span>
-            <div>
-              <h2 class="text-lg sm:text-xl font-bold text-white leading-tight">ค้นหาข้อมูลการส่งงานและคะแนนเก็บ</h2>
-              <p class="text-xs sm:text-sm text-white/90 mt-0.5">
-                พิมพ์ <strong class="underline decoration-white/60">เลขประจำตัวนักเรียน</strong> (เช่น <code class="bg-white/25 px-1.5 py-0.5 rounded-lg font-bold text-white">09700</code>) หรือ <strong>ชื่อ-นามสกุล</strong>
-              </p>
+          <div class="hero-content">
+            <div class="mission-pill">
+              <span class="pulse-dot"></span>
+              <span>MISSION CONTROL • ชั้นประถมศึกษาปีที่ 5 ปีการศึกษา 2569</span>
+            </div>
+            <h1 class="hero-title">
+              ห้องเรียนวิทยาศาสตร์ ป.5<br />
+              <span class="text-gradient">by ครูนัท</span>
+            </h1>
+            <p class="hero-desc">
+              ยินดีต้อนรับนักสำรวจอวกาศทุกคน! ออกเดินทางเรียนรู้วิทยาศาสตร์และเทคโนโลยี ป.5
+              ครบทั้ง <strong>7 หน่วยการเรียนรู้ (80 ชั่วโมง/ปี)</strong> พร้อมใบงานดาวน์โหลดตรง
+              เกมทบทวนความรู้ และระบบเช็กคะแนนออนไลน์ดูง่ายผ่านมือถือ
+            </p>
+
+            <div class="hero-cta">
+              <a href="#section-resources" class="btn btn-primary">
+                <span>🛰️</span>
+                <span>เข้าสู่คลังสื่อ &amp; ใบงาน</span>
+              </a>
+              <a href="#section-scores" class="btn btn-secondary">
+                <span>📊</span>
+                <span>เช็กคะแนน &amp; งานค้าง</span>
+              </a>
+              <a href="#section-curriculum" class="btn btn-ghost">
+                <span>📘</span>
+                <span>ดูโครงสร้างรายวิชา</span>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-chip">
+                <span class="stat-num">7</span>
+                <span class="stat-label">หน่วยการเรียนรู้</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-num">27</span>
+                <span class="stat-label">ตัวชี้วัดหลักสูตร</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-num">80</span>
+                <span class="stat-label">ชั่วโมง / ปีการศึกษา</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-num">2</span>
+                <span class="stat-label">ภาคเรียน (4+3 หน่วย)</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row gap-3">
-            <div class="relative flex-1">
-              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg pointer-events-none">🔍</span>
-              <input
-                type="text"
-                id="studentSearchInput"
-                class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white border-2 border-indigo-100 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200/50 outline-none text-base font-medium text-slate-800 shadow-sm transition"
-                placeholder="พิมพ์เลขประจำตัว หรือ ชื่อ-นามสกุลนักเรียน..."
-                autocomplete="off"
-              />
-              <button type="button" class="clear-btn hidden" id="btnClearStudentSearch" aria-label="ล้างคำค้นหา">✕</button>
+        <!-- Announcements + Teacher Profile Grid -->
+        <div class="home-grid">
+          <!-- ประกาศสำคัญ -->
+          <article class="glass-panel panel-pad announcements-card">
+            <div class="panel-header">
+              <div class="panel-icon icon-amber">📢</div>
+              <div>
+                <h2 class="panel-title">ประกาศสำคัญจากสถานีอวกาศ</h2>
+                <p class="panel-sub">ข่าวสาร กำหนดส่งใบงาน และการอัปเดตคะแนนล่าสุด</p>
+              </div>
             </div>
-            <select id="studentClassFilter" class="px-4 py-3 rounded-2xl bg-white border-2 border-indigo-100 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200/50 outline-none text-sm sm:text-base font-semibold text-slate-700 shadow-sm cursor-pointer transition" aria-label="เลือกห้องเรียน">
-              <option value="all">🏫 ทุกห้อง (ป.5/1 - ป.5/7)</option>
-            </select>
-          </div>
-          <div id="studentSuggestions" class="suggestions-list hidden" role="listbox"></div>
-        </div>
-      </div>
 
-      <div id="studentReportContainer">
-        <div class="glass-card sheen-card p-8 sm:p-10 text-center">
-          <div class="inline-flex items-center justify-center gap-3 text-4xl sm:text-5xl mb-3">
-            <span class="float-slow">💧</span>
-            <span class="float-slow" style="animation-delay:0.4s">🪐</span>
-            <span class="float-slow" style="animation-delay:0.8s">🦋</span>
+            <ul class="announcement-list">
+              <li class="announcement-item">
+                <span class="badge badge-urgent">สำคัญ</span>
+                <div>
+                  <strong>อัปเดตคะแนนเก็บ ภาคเรียนที่ 2/2569 แล้ว!</strong>
+                  <p>นักเรียนและผู้ปกครองสามารถค้นหาคะแนนเก็บและเช็กงานค้างรายบุคคลได้ทันทีในส่วนที่ 4 รองรับการดูบนมือถือ</p>
+                </div>
+              </li>
+              <li class="announcement-item">
+                <span class="badge badge-cyan">ใบงาน</span>
+                <div>
+                  <strong>ดาวน์โหลดใบงานหน่วยที่ 5 และหน่วยที่ 6 ได้แล้ว</strong>
+                  <p>เพิ่มไฟล์ PDF ใบงานคู่วัฏจักรน้ำ ใบงานเดี่ยวหยาดน้ำฟ้า และใบงานดาวฤกษ์-ดาวเคราะห์ ในคลังสื่อการสอน</p>
+                </div>
+              </li>
+              <li class="announcement-item">
+                <span class="badge badge-violet">เกมฝึกฝน</span>
+                <div>
+                  <strong>ภารกิจควิซอวกาศทบทวนก่อนสอบ!</strong>
+                  <p>ทดลองเล่นเกมตอบคำถามวิทยาศาสตร์ ป.5 แยกภาคเรียนที่ 1 และ 2 เพื่อเก็บดาวนักสำรวจก่อนเข้าห้องสอบ</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ข้อมูลครูผู้สอน ครูนัฐ พร้อมรูปถ่าย -->
+          <article class="glass-panel panel-pad teacher-card">
+            <div class="panel-header">
+              <div class="panel-icon icon-cyan">👨‍🚀</div>
+              <div>
+                <h2 class="panel-title">กัปตันประจำยาน • ครูผู้สอน</h2>
+                <p class="panel-sub">ผู้ควบคุมภารกิจการเรียนรู้วิทยาศาสตร์ ป.5</p>
+              </div>
+            </div>
+
+            <div class="teacher-body">
+              <div class="teacher-photo-frame">
+                <img src="assets/teacher-space.jpg" alt="ครูนัฐ - นายนัฐพงษ์ ไชยชาติ ครูผู้สอนวิชาวิทยาศาสตร์ ป.5" class="teacher-photo" />
+                <span class="teacher-tag">ครูนัฐ (ครูนัท)</span>
+              </div>
+
+              <div class="teacher-info">
+                <h3>นายนัฐพงษ์ ไชยชาติ</h3>
+                <p class="teacher-role">ครูผู้สอนกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</p>
+                <ul class="teacher-meta">
+                  <li><span>🏫</span> โรงเรียนวัดสุทธาวาส</li>
+                  <li><span>📍</span> สพป. ชลบุรี เขต 3 • กระทรวงศึกษาธิการ</li>
+                  <li><span>🧪</span> วิชาวิทยาศาสตร์และเทคโนโลยี ชั้นประถมศึกษาปีที่ 5</li>
+                </ul>
+                <blockquote class="teacher-quote">
+                  “วิทยาศาสตร์เริ่มต้นจากความสงสัย ชวนกันตั้งคำถาม ทดลอง และสำรวจจักรวาลแห่งความรู้ไปด้วยกันครับ!”
+                </blockquote>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- แบ่งข้อมูลตามภาคเรียน: เทอม 1 (หน่วย 1-4) และ เทอม 2 (หน่วย 5-7) -->
+        <div class="semester-roadmap">
+          <div class="section-subhead">
+            <span class="eyebrow">ORBITAL ROADMAP</span>
+            <h2>เส้นทางการสำรวจรายภาคเรียน</h2>
+            <p>แบ่งเนื้อหาวิทยาศาสตร์ ป.5 ออกเป็น 2 ภาคเรียน ภาคเรียนละ 40 ชั่วโมง รวม 7 หน่วยการเรียนรู้</p>
           </div>
-          <h3 class="text-xl font-extrabold text-indigo-950">พร้อมออกสำรวจคะแนนวิทยาศาสตร์ ป.5 แล้ว!</h3>
-          <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mt-1.5 mb-5">
-            พิมพ์เลขประจำตัวหรือชื่อนักเรียนในช่องด้านบน หรือกดเลือกห้องเรียนด้านล่างเพื่อดูรายชื่อนักเรียนทั้งหมดในห้อง
-          </p>
-          <div class="flex flex-wrap justify-center gap-2.5" id="quickClassPills"></div>
+
+          <div class="roadmap-grid">
+            <!-- ภาคเรียนที่ 1 -->
+            <div class="glass-panel semester-box sem-1">
+              <div class="semester-head">
+                <div>
+                  <span class="sem-pill sem-pill-1">ภาคเรียนที่ 1</span>
+                  <h3>หน่วยที่ 1 – หน่วยที่ 4</h3>
+                </div>
+                <span class="hours-badge">⏱️ 40 ชั่วโมง</span>
+              </div>
+
+              <div class="unit-mini-list">
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="1">
+                  <span class="planet-icon">🔬</span>
+                  <div>
+                    <strong>หน่วยที่ 1: เรียนรู้วิทยาศาสตร์</strong>
+                    <span>กระบวนการทางวิทยาศาสตร์และจิตวิทยาศาสตร์ • 6 ชม.</span>
+                  </div>
+                </a>
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="2">
+                  <span class="planet-icon">🧲</span>
+                  <div>
+                    <strong>หน่วยที่ 2: แรงในชีวิตประจำวัน</strong>
+                    <span>แรงลัพธ์ แผนภาพแรง และแรงเสียดทาน • 8 ชม.</span>
+                  </div>
+                </a>
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="3">
+                  <span class="planet-icon">🔊</span>
+                  <div>
+                    <strong>หน่วยที่ 3: พลังงานเสียง</strong>
+                    <span>ตัวกลางเสียง เสียงสูง-ต่ำ ดัง-ค่อย มลพิษทางเสียง • 10 ชม.</span>
+                  </div>
+                </a>
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="4">
+                  <span class="planet-icon">⚗️</span>
+                  <div>
+                    <strong>หน่วยที่ 4: การเปลี่ยนแปลง</strong>
+                    <span>เปลี่ยนสถานะ การละลาย การเปลี่ยนแปลงทางเคมี • 16 ชม.</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- ภาคเรียนที่ 2 -->
+            <div class="glass-panel semester-box sem-2">
+              <div class="semester-head">
+                <div>
+                  <span class="sem-pill sem-pill-2">ภาคเรียนที่ 2</span>
+                  <h3>หน่วยที่ 5 – หน่วยที่ 7</h3>
+                </div>
+                <span class="hours-badge">⏱️ 40 ชั่วโมง</span>
+              </div>
+
+              <div class="unit-mini-list">
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="5">
+                  <span class="planet-icon">💧</span>
+                  <div>
+                    <strong>หน่วยที่ 5: แหล่งน้ำและลมฟ้าอากาศ</strong>
+                    <span>แหล่งน้ำบนโลก เมฆ หมอก หยาดน้ำฟ้า วัฏจักรน้ำ • 14 ชม.</span>
+                  </div>
+                </a>
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="6">
+                  <span class="planet-icon">🪐</span>
+                  <div>
+                    <strong>หน่วยที่ 6: ดาวบนท้องฟ้า</strong>
+                    <span>ดาวฤกษ์ ดาวเคราะห์ แผนที่ดาว และกลุ่มดาวฤกษ์ • 8 ชม.</span>
+                  </div>
+                </a>
+                <a href="#section-curriculum" class="unit-mini-card" data-jump-unit="7">
+                  <span class="planet-icon">🌿</span>
+                  <div>
+                    <strong>หน่วยที่ 7: สิ่งมีชีวิตกับสิ่งแวดล้อม</strong>
+                    <span>พันธุกรรม การปรับตัว ความสัมพันธ์ และโซ่อาหาร • 18 ชม.</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MODE 2: TEACHER DASHBOARD -->
-    <section id="teacherMode" class="mode-panel hidden space-y-5">
-      <!-- Class Pills -->
-      <div class="glass-card p-3.5 no-print">
-        <div class="flex items-center gap-2 flex-wrap" id="teacherClassPills"></div>
-      </div>
-
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="teacherKpis"></div>
-
-      <!-- Filters & Actions -->
-      <div class="glass-card sheen-card overflow-hidden no-print">
-        <div class="topic-banner banner-teacher px-5 py-3 flex items-center justify-between flex-wrap gap-2">
-          <div class="flex items-center gap-2 text-white font-bold text-base">
-            <span>🎯</span>
-            <span>ตัวกรองข้อมูลและจัดการรายชื่อนักเรียน</span>
-          </div>
-          <div class="text-xs sm:text-sm font-semibold text-white/95 bg-white/20 px-3 py-1 rounded-full" id="teacherTableMeta">แสดง 0 คน</div>
+    <!-- ================================================================
+         ส่วนที่ 2: คำอธิบายรายวิชาและตัวชี้วัด
+         ================================================================ -->
+    <section id="section-curriculum" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">ส่วนที่ 2 • MISSION SYLLABUS</span>
+          <h2>คำอธิบายรายวิชาและตัวชี้วัดตามหลักสูตร</h2>
+          <p>รายวิชาพื้นฐาน วิทยาศาสตร์และเทคโนโลยี 5 ชั้นประถมศึกษาปีที่ 5 (เวลาเรียน 80 ชั่วโมง/ปีการศึกษา)</p>
         </div>
 
-        <div class="p-4 sm:p-5 space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔍</span>
-              <input
-                type="text"
-                id="teacherSearchInput"
-                class="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-white border-2 border-slate-200/80 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200/40 outline-none text-sm font-medium shadow-sm transition"
-                placeholder="ค้นหาชื่อ / เลขประจำตัว..."
-                autocomplete="off"
-              />
+        <!-- คำอธิบายรายวิชา -->
+        <div class="glass-panel panel-pad syllabus-card">
+          <div class="syllabus-top">
+            <div>
+              <h3>📘 คำอธิบายรายวิชา วิทยาศาสตร์และเทคโนโลยี 5</h3>
+              <p class="syllabus-meta">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี • ชั้นประถมศึกษาปีที่ 5 • 80 ชั่วโมง/ปี</p>
             </div>
-            <select id="teacherUnitFilter" class="px-3.5 py-2.5 rounded-2xl bg-white border-2 border-slate-200/80 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200/40 outline-none text-sm font-semibold text-slate-700 shadow-sm cursor-pointer" aria-label="กรองตามหน่วยการเรียนรู้">
-              <option value="all">📚 แสดงทุกหน่วย (5, 6, 7)</option>
-              <option value="5">💧 เฉพาะ หน่วยที่ 5 แหล่งน้ำและลมฟ้าอากาศ</option>
-              <option value="6">🌟 เฉพาะ หน่วยที่ 6 ดาวบนท้องฟ้า</option>
-              <option value="7">🌿 เฉพาะ หน่วยที่ 7 สิ่งมีชีวิตกับสิ่งแวดล้อม</option>
-            </select>
-            <select id="teacherStatusFilter" class="px-3.5 py-2.5 rounded-2xl bg-white border-2 border-slate-200/80 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200/40 outline-none text-sm font-semibold text-slate-700 shadow-sm cursor-pointer" aria-label="กรองตามสถานะการส่งงาน">
-              <option value="all">📌 สถานะ: ทั้งหมด</option>
-              <option value="missing">⚠️ ค้างส่งอย่างน้อย 1 ชิ้น</option>
-              <option value="complete">✅ ส่งครบทุกชิ้น (งานที่เปิดแล้ว)</option>
-              <option value="none">❗ ยังไม่ส่งเลย</option>
-            </select>
-            <select id="teacherMissingItemFilter" class="px-3.5 py-2.5 rounded-2xl bg-white border-2 border-slate-200/80 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200/40 outline-none text-sm font-semibold text-slate-700 shadow-sm cursor-pointer" aria-label="กรองตามชิ้นงานที่ค้างส่ง">
-              <option value="all">📝 ชิ้นงานที่ค้าง: ทุกชิ้น</option>
-            </select>
+            <a href="https://drive.google.com/uc?export=download&id=1Qt4PaJC63qLUnpvbKGKpJ9R3da6_ziB4" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+              ⬇️ ดาวน์โหลดไฟล์ PDF ตัวเต็ม
+            </a>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/70">
-            <div class="flex items-center gap-3 flex-wrap text-xs sm:text-sm text-slate-600 font-medium">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> ส่งแล้ว</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> ค้างส่ง</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> ยังไม่เริ่ม</span>
-              <span class="text-indigo-700 font-semibold">💡 คลิกที่รายชื่อเพื่อดูรายงานแบบละเอียด</span>
+          <div class="syllabus-body">
+            <p>
+              ศึกษาและเรียนรู้เกี่ยวกับการหาแรงลัพธ์ของแรงหลายแรงในแนวเดียวกันที่กระทำต่อวัตถุในกรณีที่วัตถุอยู่นิ่ง
+              การเขียนแผนภาพแสดงแรงและแรงลัพธ์ การใช้เครื่องชั่งสปริงในการวัดแรง ผลของแรงเสียดทานที่มีต่อการเปลี่ยนแปลงการเคลื่อนที่ของวัตถุ
+              การได้ยินเสียงผ่านตัวกลาง การเกิดเสียงสูง เสียงต่ำ เสียงดัง เสียงค่อย การวัดระดับเสียง และแนวทางหลีกเลี่ยงมลพิษทางเสียง
+              การเปลี่ยนสถานะของสสาร การละลายของสารในน้ำ การเปลี่ยนแปลงทางเคมี การเปลี่ยนแปลงที่ผันกลับได้และผันกลับไม่ได้
+            </p>
+            <p>
+              ศึกษาปริมาณน้ำในแต่ละแหล่ง การใช้น้ำอย่างประหยัดและการอนุรักษ์น้ำ การสร้างแบบจำลองวัฏจักรน้ำ กระบวนการเกิดเมฆ หมอก น้ำค้าง น้ำค้างแข็ง ฝน หิมะ และลูกเห็บ
+              ความแตกต่างของดาวเคราะห์และดาวฤกษ์ การใช้แผนที่ดาวระบุตำแหน่งและเส้นทางการขึ้นและตกของกลุ่มดาวฤกษ์ในรอบปี
+              ลักษณะทางพันธุกรรมของพืช สัตว์ และมนุษย์ โครงสร้างและการปรับตัวของสิ่งมีชีวิต ความสัมพันธ์ในแหล่งที่อยู่ โซ่อาหาร
+              รวมทั้งตระหนักในคุณค่าของสิ่งแวดล้อมที่มีต่อการดำรงชีวิตของสิ่งมีชีวิต
+            </p>
+            <p>
+              โดยมุ่งหวังให้ผู้เรียนนำความรู้วิทยาศาสตร์ คณิตศาสตร์ เทคโนโลยี และกระบวนการทางวิศวกรรมศาสตร์ไปอธิบาย แก้ไขปัญหา หรือสร้างสรรค์พัฒนางานในชีวิตจริง
+              ใช้กระบวนการสืบเสาะหาความรู้ เกิดจิตวิทยาศาสตร์ และมีเจตคติที่ดีต่อการเรียนวิทยาศาสตร์
+            </p>
+          </div>
+        </div>
+
+        <!-- ตารางสรุปตัวชี้วัด 7 มาตรฐาน (27 ตัวชี้วัด) -->
+        <div class="glass-panel panel-pad indicators-summary-card">
+          <div class="summary-header">
+            <div>
+              <h3>🎯 สรุปมาตรฐานการเรียนรู้และตัวชี้วัด (รวม 27 ตัวชี้วัด)</h3>
+              <p>จำแนกเป็นตัวชี้วัดระหว่างทาง 18 ตัวชี้วัด และตัวชี้วัดปลายทาง 9 ตัวชี้วัด</p>
             </div>
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <button type="button" class="soft-btn soft-btn-line" id="btnCopyMissingList">
-                <span>📋</span>
-                <span>คัดลอกรายชื่อคนค้างส่ง (LINE)</span>
-              </button>
-              <button type="button" class="soft-btn soft-btn-csv" id="btnExportCsv">
-                <span>⬇️</span>
-                <span>ดาวน์โหลด CSV</span>
-              </button>
+            <div class="indicator-counters">
+              <span class="counter-pill pill-mid">ระหว่างทาง 18</span>
+              <span class="counter-pill pill-end">ปลายทาง 9</span>
+              <span class="counter-pill pill-total">รวม 27</span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="space-table">
+              <thead>
+                <tr>
+                  <th>มาตรฐาน</th>
+                  <th>ตัวชี้วัดระหว่างทาง (18 ตัวชี้วัด)</th>
+                  <th>ตัวชี้วัดปลายทาง (9 ตัวชี้วัด)</th>
+                  <th>หน่วยที่เกี่ยวข้อง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>มฐ. ว 1.1</strong></td>
+                  <td>ป.5/1, ป.5/3</td>
+                  <td><span class="end-code">ป.5/2, ป.5/4</span></td>
+                  <td>หน่วยที่ 7 สิ่งมีชีวิตกับสิ่งแวดล้อม</td>
+                </tr>
+                <tr>
+                  <td><strong>มฐ. ว 1.3</strong></td>
+                  <td>ป.5/2</td>
+                  <td><span class="end-code">ป.5/1</span></td>
+                  <td>หน่วยที่ 7 สิ่งมีชีวิตกับสิ่งแวดล้อม</td>
+                </tr>
+                <tr>
+                  <td><strong>มฐ. ว 2.1</strong></td>
+                  <td>ป.5/1, ป.5/2, ป.5/3</td>
+                  <td><span class="end-code">ป.5/4</span></td>
+                  <td>หน่วยที่ 4 การเปลี่ยนแปลง</td>
+                </tr>
+                <tr>
+                  <td><strong>มฐ. ว 2.2</strong></td>
+                  <td>ป.5/1, ป.5/2, ป.5/3, ป.5/5</td>
+                  <td><span class="end-code">ป.5/4</span></td>
+                  <td>หน่วยที่ 2 แรงในชีวิตประจำวัน</td>
+                </tr>
+                <tr>
+                  <td><strong>มฐ. ว 2.3</strong></td>
+                  <td>ป.5/1, ป.5/2, ป.5/3, ป.5/4</td>
+                  <td><span class="end-code">ป.5/5</span></td>
+                  <td>หน่วยที่ 3 พลังงานเสียง</td>
+                </tr>
+                <tr>
+                  <td><strong>มฐ. ว 3.1</strong></td>
+                  <td>ป.5/1</td>
+                  <td><span class="end-code">ป.5/2</span></td>
+                  <td>หน่วยที่ 6 ดาวบนท้องฟ้า</td>
+                </tr>
+                <tr>
+                  <td><strong>มฐ. ว 3.2</strong></td>
+                  <td>ป.5/1, ป.5/4, ป.5/5</td>
+                  <td><span class="end-code">ป.5/2, ป.5/3</span></td>
+                  <td>หน่วยที่ 5 แหล่งน้ำและลมฟ้าอากาศ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- รายละเอียดสาระสำคัญและตัวชี้วัดแยก 7 หน่วย -->
+        <div class="units-detail-block">
+          <div class="filter-bar">
+            <h3>📚 สาระสำคัญและตัวชี้วัดรายหน่วยการเรียนรู้</h3>
+            <div class="segmented-tabs" role="tablist" aria-label="กรองหน่วยการเรียนรู้">
+              <button type="button" class="seg-btn active" data-unit-filter="all">ทั้งหมด (7 หน่วย)</button>
+              <button type="button" class="seg-btn" data-unit-filter="1">ภาคเรียนที่ 1 (หน่วย 1–4)</button>
+              <button type="button" class="seg-btn" data-unit-filter="2">ภาคเรียนที่ 2 (หน่วย 5–7)</button>
+            </div>
+          </div>
+
+          <div class="units-accordion-grid" id="curriculumUnitsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ส่วนที่ 3: คลังสื่อการสอนและใบงาน (แยกภาคเรียนที่ 1 และ 2)
+         ================================================================ -->
+    <section id="section-resources" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">ส่วนที่ 3 • RESOURCE STATION</span>
+          <h2>คลังสื่อการสอน ใบงาน และเกมทบทวนความรู้</h2>
+          <p>ดาวน์โหลดใบงาน PDF ตรงจาก Google Drive ฝึกทบทวนผ่านเกมสำรวจอวกาศ และพื้นที่วิดีโอการสอน</p>
+        </div>
+
+        <!-- แท็บสลับภาคเรียนที่ 1 / ภาคเรียนที่ 2 -->
+        <div class="term-switcher-wrap">
+          <div class="term-switcher" role="tablist" aria-label="เลือกภาคเรียนสำหรับคลังสื่อ">
+            <button type="button" class="term-tab active" data-res-term="1" role="tab" aria-selected="true">
+              <span>🌍</span> ภาคเรียนที่ 1 (หน่วยที่ 1–4)
+            </button>
+            <button type="button" class="term-tab" data-res-term="2" role="tab" aria-selected="false">
+              <span>🪐</span> ภาคเรียนที่ 2 (หน่วยที่ 5–7)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3.1 สไลด์การสอนประกอบบทเรียน (PDF Google Drive) -->
+        <div class="glass-panel panel-pad resource-block">
+          <div class="block-header">
+            <div>
+              <h3>🖥️ สไลด์การสอนประกอบบทเรียน (PDF Google Drive)</h3>
+              <p id="slidesTermSubtitle">สไลด์สรุปเนื้อหาประกอบการสอนสำหรับทบทวนบทเรียน</p>
+            </div>
+            <a href="https://drive.google.com/drive/folders/1ixzWVilCnMzzP6d7Ve4INs27aq6izLiM" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+              📂 เปิดโฟลเดอร์สไลด์ทั้งหมด
+            </a>
+          </div>
+
+          <div class="worksheet-grid" id="slidesGrid"></div>
+        </div>
+
+        <!-- 3.2 ใบงาน PDF ดาวน์โหลดตรงจาก Google Drive -->
+        <div class="glass-panel panel-pad resource-block">
+          <div class="block-header">
+            <div>
+              <h3>📄 ดาวน์โหลดใบงานและเอกสารประกอบการเรียน (PDF Google Drive)</h3>
+              <p id="resourceTermSubtitle">สื่อการสอนและเอกสารประกอบการเรียน ภาคเรียนที่ 1 (หน่วยที่ 1–4)</p>
+            </div>
+            <a id="resourceDriveFolderBtn" href="https://drive.google.com/drive/folders/1opUmhhnqaBskNzM35hJ9u2xiMcaSlTq8" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+              📂 เปิดโฟลเดอร์ Google Drive
+            </a>
+          </div>
+
+          <div class="worksheet-grid" id="worksheetGrid"></div>
+        </div>
+
+        <!-- 3.2 เกมการเรียนรู้สำหรับทบทวนความรู้ -->
+        <div class="glass-panel panel-pad resource-block quiz-station">
+          <div class="block-header">
+            <div>
+              <h3>🎮 เกมภารกิจอวกาศทบทวนความรู้วิทยาศาสตร์ ป.5</h3>
+              <p>เลือกตอบคำถามให้ถูกต้องเพื่อพายานอวกาศเดินทางสู่เป้าหมาย! (แบ่งชุดคำถามตามภาคเรียนที่เลือก)</p>
+            </div>
+            <div class="quiz-badge" id="quizTermBadge">ชุดคำถาม: ภาคเรียนที่ 1</div>
+          </div>
+
+          <div class="quiz-box" id="quizContainer"></div>
+        </div>
+
+        <!-- 3.3 พื้นที่รองรับวิดีโอการสอนในอนาคต -->
+        <div class="glass-panel panel-pad resource-block video-station">
+          <div class="block-header">
+            <div>
+              <h3>🎬 สถานีวิดีโอการเรียนรู้ (พื้นที่รองรับวิดีโอในอนาคต)</h3>
+              <p>เตรียมพื้นที่สำหรับฝังคลิปวิดีโอสรุปบทเรียนและการทดลองวิทยาศาสตร์แยกตามภาคเรียน</p>
+            </div>
+            <span class="coming-pill">🛰️ พร้อมอัปเดตวิดีโอ</span>
+          </div>
+
+          <div class="video-placeholder-grid" id="videoPlaceholderGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ส่วนที่ 4: ระบบตรวจงานและเช็กคะแนน (แยกภาคเรียนที่ 1 และ 2)
+         ================================================================ -->
+    <section id="section-scores" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">ส่วนที่ 4 • MISSION SCORE TRACKER</span>
+          <h2>ระบบตรวจงานและเช็กคะแนนออนไลน์</h2>
+          <p>ตรวจสอบสถานะการส่งงานและคะแนนเก็บแยกตามภาคเรียน เชื่อมต่อ Google Sheets ดูง่ายสะดวกบนมือถือ</p>
+        </div>
+
+        <!-- แท็บสลับภาคเรียนที่ 1 / ภาคเรียนที่ 2 -->
+        <div class="term-switcher-wrap">
+          <div class="term-switcher" role="tablist" aria-label="เลือกภาคเรียนสำหรับเช็กคะแนน">
+            <button type="button" class="term-tab" data-score-term="1" role="tab" aria-selected="false">
+              <span>🌍</span> คะแนนภาคเรียนที่ 1 (หน่วย 1–4)
+            </button>
+            <button type="button" class="term-tab active" data-score-term="2" role="tab" aria-selected="true">
+              <span>🪐</span> คะแนนภาคเรียนที่ 2 (หน่วย 5–7)
+            </button>
+          </div>
+        </div>
+
+        <!-- แผงคะแนน ภาคเรียนที่ 2 (ฝัง Google Apps Script Web App เรียลไทม์ + โหมดค้นหาด่วน + Google Sheets) -->
+        <div id="scoreTerm2Panel" class="score-term-panel active">
+          <div class="glass-panel panel-pad score-toolbar">
+            <div class="score-toolbar-top">
+              <div>
+                <h3>🪐 ระบบตรวจงานและเช็กคะแนน ภาคเรียนที่ 2/2569 (หน่วยที่ 5–7)</h3>
+                <p id="scoreUpdatedText">เชื่อมต่อเรียลไทม์ผ่าน Google Apps Script &amp; Google Sheets</p>
+              </div>
+              <div class="score-actions">
+                <a href="https://script.google.com/macros/s/AKfycbxy2HqAC9tQxv9Tol_AU_UG8jhJiPOV5EDIsCbOrbndQSmtn0KrCPlCXjVp1i3kFHnW/exec" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">↗️ เปิดระบบเช็กงานเต็มจอ</a>
+                <a href="https://docs.google.com/spreadsheets/d/1nhm8fqJrRcYzpW6_0UOBOPwaQ0JThMTWoSJDtdLJLRg/edit" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">📊 เปิด Google Sheets</a>
+              </div>
+            </div>
+
+            <!-- สลับโหมดการแสดงผล -->
+            <div class="view-mode-bar">
+              <button type="button" class="view-pill active" data-score-view="webapp">🚀 ระบบเช็กงานเรียลไทม์ (แนะนำ)</button>
+              <button type="button" class="view-pill" data-score-view="mobile">📱 ค้นหาด่วนในหน้าเว็บ</button>
+              <button type="button" class="view-pill" data-score-view="sheet">📑 ตาราง Google Sheets</button>
+            </div>
+          </div>
+
+          <!-- มุมมองที่ 1 (ค่าเริ่มต้น): Google Apps Script Web App ฝังเรียลไทม์ -->
+          <div id="scoreWebAppView" class="score-subview active">
+            <div class="glass-panel panel-pad sheet-embed-card">
+              <div class="sheet-embed-note">
+                <span>🚀 ดึงข้อมูลคะแนนและสถานะการส่งงานแบบเรียลไทม์จาก Google Sheets ของครูนัฐ — หากต้องการดูแบบเต็มหน้าจอมือถือ กดปุ่ม <strong>"เปิดระบบเช็กงานเต็มจอ"</strong> ด้านบนได้เลยครับ</span>
+              </div>
+              <div class="iframe-wrap iframe-webapp">
+                <iframe
+                  title="ระบบตรวจสอบการส่งงานและคะแนนเก็บ วิทยาศาสตร์ ป.5 เทอม 2/2569"
+                  src="https://script.google.com/macros/s/AKfycbxy2HqAC9tQxv9Tol_AU_UG8jhJiPOV5EDIsCbOrbndQSmtn0KrCPlCXjVp1i3kFHnW/exec"
+                  loading="lazy"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- มุมมองที่ 2: Mobile-Friendly Quick Student Card Lookup -->
+          <div id="scoreMobileView" class="score-subview" hidden>
+            <div class="glass-panel panel-pad search-panel">
+              <div class="search-grid">
+                <div class="input-wrap">
+                  <span class="input-icon">🔍</span>
+                  <input
+                    type="text"
+                    id="studentSearchInput"
+                    placeholder="พิมพ์เลขประจำตัวนักเรียน (เช่น 09700) หรือ ชื่อ-นามสกุล..."
+                    autocomplete="off"
+                  />
+                  <button type="button" class="input-clear" id="btnClearSearch" hidden aria-label="ล้างคำค้นหา">✕</button>
+                </div>
+
+                <select id="studentClassSelect" aria-label="เลือกห้องเรียน">
+                  <option value="all">🏫 ทุกห้องเรียน (ป.5/1 - ป.5/7)</option>
+                </select>
+              </div>
+
+              <div class="quick-class-row" id="quickClassRow"></div>
+              <div class="search-suggestions" id="searchSuggestions" hidden></div>
+            </div>
+
+            <div id="studentScoreResult" class="student-score-result">
+              <div class="glass-panel empty-score-state">
+                <div class="empty-orbit">🚀</div>
+                <h4>พร้อมเช็กคะแนนและงานค้างภาคเรียนที่ 2 แล้ว!</h4>
+                <p>พิมพ์เลขประจำตัวหรือชื่อนักเรียนด้านบน หรือกดเลือกห้องเรียนเพื่อดูรายชื่อและตรวจสอบคะแนนรายบุคคลแบบอ่านง่ายบนมือถือ</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- มุมมองที่ 3: Embedded Google Sheets -->
+          <div id="scoreSheetView" class="score-subview" hidden>
+            <div class="glass-panel panel-pad sheet-embed-card">
+              <div class="sheet-embed-note">
+                <span>💡 เคล็ดลับดูบนมือถือ: สามารถเลื่อนซ้าย-ขวาในตาราง หรือกดปุ่ม "เปิด Google Sheets" ด้านบนเพื่อดูแบบเต็มจอได้ครับ</span>
+              </div>
+              <div class="iframe-wrap">
+                <iframe
+                  title="ตารางคะแนนเก็บวิทยาศาสตร์ ป.5 ภาคเรียนที่ 2/2569"
+                  src="https://docs.google.com/spreadsheets/d/1nhm8fqJrRcYzpW6_0UOBOPwaQ0JThMTWoSJDtdLJLRg/preview?rm=minimal"
+                  loading="lazy"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- แผงคะแนน ภาคเรียนที่ 1 -->
+        <div id="scoreTerm1Panel" class="score-term-panel" hidden>
+          <div class="glass-panel panel-pad term1-score-card">
+            <div class="score-toolbar-top">
+              <div>
+                <h3>🌍 คะแนนเก็บ ภาคเรียนที่ 1/2569 (หน่วยที่ 1–4)</h3>
+                <p>ระบบตรวจงานและคะแนนเก็บ หน่วยที่ 1 เรียนรู้วิทยาศาสตร์ • หน่วยที่ 2 แรง • หน่วยที่ 3 เสียง • หน่วยที่ 4 การเปลี่ยนแปลง</p>
+              </div>
+              <a href="https://drive.google.com/drive/folders/17ZyxMJ_0WNKYx8PeFx4mAFk7D9lK3Clk" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                📂 เปิดโฟลเดอร์คะแนนเทอม 1
+              </a>
+            </div>
+
+            <div id="term1EmbedContainer" class="term1-embed-box">
+              <div class="term1-notice">
+                <div class="notice-icon">🛰️</div>
+                <h4>เตรียมเชื่อมต่อ Google Sheets ภาคเรียนที่ 1</h4>
+                <p>
+                  ขณะนี้ไฟล์คะแนนภาคเรียนที่ 1 ใน Google Drive อยู่ในรูปแบบไฟล์ Excel (<code>.xlsb</code>)
+                  เมื่อครูนัฐแปลงเป็น Google Sheets แล้ว สามารถนำ <strong>Spreadsheet ID</strong> มาวางในตัวแปร
+                  <code>TERM1_SHEET_ID</code> ในไฟล์ <code>app.js</code> เพื่อฝังตารางแสดงผลบนหน้านี้ได้ทันที
+                </p>
+                <div class="term1-class-links">
+                  <span class="chip-outline">ป.5/2 วิทย์</span>
+                  <span class="chip-outline">ป.5/3 วิทย์</span>
+                  <span class="chip-outline">ป.5/4 วิทย์</span>
+                  <span class="chip-outline">ป.5/5 วิทย์</span>
+                  <span class="chip-outline">ป.5/7 วิทย์</span>
+                </div>
+                <a href="https://drive.google.com/drive/folders/17ZyxMJ_0WNKYx8PeFx4mAFk7D9lK3Clk" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  📂 เข้าดูไฟล์คะแนนภาคเรียนที่ 1 บน Google Drive
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Data Table -->
-      <div class="glass-card overflow-hidden">
-        <div class="table-scroll">
-          <table class="score-table" id="teacherScoreTable">
-            <thead id="teacherTableHead"></thead>
-            <tbody id="teacherTableBody"></tbody>
-          </table>
+    <!-- ================================================================
+         ส่วนที่ 5: ศูนย์สื่อสารอวกาศและช่องทางติดต่อครูนัฐ
+         ================================================================ -->
+    <section id="section-contact" class="section contact-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">ส่วนที่ 5 • COMMUNICATION HUB</span>
+          <h2>ศูนย์สื่อสารอวกาศ &amp; คู่มือการใช้งาน</h2>
+          <p>ลิงก์คลังเอกสารหลัก คำแนะนำสำหรับนักเรียนและผู้ปกครอง และช่องทางติดต่อครูนัฐ</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-panel panel-pad">
+            <h3>📡 ข้อมูลติดต่อครูผู้สอน</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="c-icon">👨‍🏫</span>
+                <div>
+                  <strong>ครูนัฐ (นายนัฐพงษ์ ไชยชาติ)</strong>
+                  <span>กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</span>
+                </div>
+              </li>
+              <li>
+                <span class="c-icon">🏫</span>
+                <div>
+                  <strong>โรงเรียนวัดสุทธาวาส</strong>
+                  <span>สำนักงานเขตพื้นที่การศึกษาประถมศึกษา ชลบุรี เขต 3</span>
+                </div>
+              </li>
+              <li>
+                <span class="c-icon">☁️</span>
+                <div>
+                  <strong>คลัง Google Drive ประจำรายวิชา (วิทย์69)</strong>
+                  <a href="https://drive.google.com/drive/folders/1CMRu5q9ChcGc2nHqwdEr128yERGkkm8d" target="_blank" rel="noopener noreferrer" class="inline-link">เปิดโฟลเดอร์รวมสื่อและใบงานทั้งหมด →</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-panel panel-pad">
+            <h3>🧭 คู่มือการใช้งานด่วนสำหรับนักเรียน &amp; ผู้ปกครอง</h3>
+            <div class="faq-list">
+              <details open>
+                <summary>1. วิธีดาวน์โหลดใบงาน PDF</summary>
+                <p>ไปที่ <strong>ส่วนที่ 3 คลังสื่อและใบงาน</strong> เลือกภาคเรียนที่ 1 หรือ 2 แล้วกดปุ่ม "ดาวน์โหลด PDF" เพื่อบันทึกไฟล์ลงเครื่องหรือพิมพ์ออกมาทำได้ทันที</p>
+              </details>
+              <details>
+                <summary>2. วิธีเช็กคะแนนและงานค้างผ่านมือถือ</summary>
+                <p>ไปที่ <strong>ส่วนที่ 4 ระบบตรวจงานและเช็กคะแนน</strong> เลือกภาคเรียน จากนั้นพิมพ์เลขประจำตัว 5 หลัก หรือชื่อ-นามสกุลนักเรียน ระบบจะแสดงคะแนนและชิ้นงานที่ส่งแล้ว/ค้างส่งเป็นรายหน่วย</p>
+              </details>
+              <details>
+                <summary>3. หากพบคะแนนไม่อัปเดตต้องทำอย่างไร?</summary>
+                <p>กดปุ่ม <strong>"🔄 ซิงก์สดจาก Sheets"</strong> เพื่อดึงข้อมูลล่าสุดจาก Google Sheets ของครูนัฐ หรือแจ้งครูนัฐในชั่วโมงเรียนครับ</p>
+              </details>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer relative z-10">
-    <div class="max-w-7xl mx-auto px-4 py-4">
-      <div class="glass-footer inline-block px-6 py-2.5 rounded-2xl">
-        <p class="text-sm font-semibold text-indigo-950">© 2026 Copyright | พัฒนาโดย "นัฐพงษ์ ไชยชาติ"</p>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>ห้องเรียนวิทยาศาสตร์ ป.5 by ครูนัท</strong> • พัฒนาเพื่อการเรียนรู้โดย นายนัฐพงษ์ ไชยชาติ โรงเรียนวัดสุทธาวาส</p>
+      <a href="#section-home" class="back-top">🚀 กลับขึ้นด้านบน</a>
     </div>
   </footer>
 
-  <!-- Student Detail Modal (from Teacher Mode) -->
-  <div id="studentModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
-    <div class="modal-dialog">
-      <div class="topic-banner banner-search px-5 py-3.5 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-          <span>🪪</span>
-          <span>รายละเอียดการส่งงานและคะแนนรายบุคคล</span>
-        </h3>
-        <button type="button" class="w-9 h-9 rounded-2xl bg-white/25 hover:bg-white/40 text-white font-bold flex items-center justify-center transition cursor-pointer" id="btnCloseModal" aria-label="ปิดหน้าต่าง">✕</button>
-      </div>
-      <div class="modal-body" id="studentModalBody"></div>
-    </div>
-  </div>
+  <!-- Mobile Bottom Quick Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="เมนูด่วนสำหรับมือถือ">
+    <a href="#section-home" class="mb-item active" data-section="section-home">
+      <span>🏠</span><small>หน้าแรก</small>
+    </a>
+    <a href="#section-curriculum" class="mb-item" data-section="section-curriculum">
+      <span>📘</span><small>รายวิชา</small>
+    </a>
+    <a href="#section-resources" class="mb-item" data-section="section-resources">
+      <span>🛰️</span><small>สื่อ/เกม</small>
+    </a>
+    <a href="#section-scores" class="mb-item" data-section="section-scores">
+      <span>📊</span><small>คะแนน</small>
+    </a>
+    <a href="#section-contact" class="mb-item" data-section="section-contact">
+      <span>📡</span><small>ติดต่อ</small>
+    </a>
+  </nav>
 
+  <!-- Score Data (Term 2) + App Logic -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
