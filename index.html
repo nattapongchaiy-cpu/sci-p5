@@ -547,38 +547,38 @@
           </div>
         </div>
 
-        <!-- แผงคะแนน ภาคเรียนที่ 2 (ฝัง Google Apps Script Web App เรียลไทม์ + โหมดค้นหาด่วน + Google Sheets) -->
+        <!-- แผงคะแนน ภาคเรียนที่ 2 (ฝังเว็บเช็กคะแนน sci-p5-scores.vercel.app + โหมดค้นหาด่วน + Google Sheets) -->
         <div id="scoreTerm2Panel" class="score-term-panel active">
           <div class="glass-panel panel-pad score-toolbar">
             <div class="score-toolbar-top">
               <div>
                 <h3>🪐 ระบบตรวจงานและเช็กคะแนน ภาคเรียนที่ 2/2569 (หน่วยที่ 5–7)</h3>
-                <p id="scoreUpdatedText">เชื่อมต่อเรียลไทม์ผ่าน Google Apps Script &amp; Google Sheets</p>
+                <p id="scoreUpdatedText">เชื่อมต่อระบบเช็กคะแนนออนไลน์ (sci-p5-scores.vercel.app)</p>
               </div>
               <div class="score-actions">
-                <a href="https://script.google.com/macros/s/AKfycbxy2HqAC9tQxv9Tol_AU_UG8jhJiPOV5EDIsCbOrbndQSmtn0KrCPlCXjVp1i3kFHnW/exec" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">↗️ เปิดระบบเช็กงานเต็มจอ</a>
+                <a href="https://sci-p5-scores.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">↗️ เปิดระบบเช็กงานเต็มจอ</a>
                 <a href="https://docs.google.com/spreadsheets/d/1nhm8fqJrRcYzpW6_0UOBOPwaQ0JThMTWoSJDtdLJLRg/edit" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">📊 เปิด Google Sheets</a>
               </div>
             </div>
 
             <!-- สลับโหมดการแสดงผล -->
             <div class="view-mode-bar">
-              <button type="button" class="view-pill active" data-score-view="webapp">🚀 ระบบเช็กงานเรียลไทม์ (แนะนำ)</button>
+              <button type="button" class="view-pill active" data-score-view="webapp">🚀 ระบบเช็กงานออนไลน์ (แนะนำ)</button>
               <button type="button" class="view-pill" data-score-view="mobile">📱 ค้นหาด่วนในหน้าเว็บ</button>
               <button type="button" class="view-pill" data-score-view="sheet">📑 ตาราง Google Sheets</button>
             </div>
           </div>
 
-          <!-- มุมมองที่ 1 (ค่าเริ่มต้น): Google Apps Script Web App ฝังเรียลไทม์ -->
+          <!-- มุมมองที่ 1 (ค่าเริ่มต้น): ฝัง https://sci-p5-scores.vercel.app/ -->
           <div id="scoreWebAppView" class="score-subview active">
             <div class="glass-panel panel-pad sheet-embed-card">
               <div class="sheet-embed-note">
-                <span>🚀 ดึงข้อมูลคะแนนและสถานะการส่งงานแบบเรียลไทม์จาก Google Sheets ของครูนัฐ — หากต้องการดูแบบเต็มหน้าจอมือถือ กดปุ่ม <strong>"เปิดระบบเช็กงานเต็มจอ"</strong> ด้านบนได้เลยครับ</span>
+                <span>🚀 แสดงระบบตรวจสอบการส่งงานและคะแนนเก็บจาก <strong>sci-p5-scores.vercel.app</strong> — หากต้องการดูแบบเต็มหน้าจอมือถือ กดปุ่ม <strong>"เปิดระบบเช็กงานเต็มจอ"</strong> ด้านบนได้เลยครับ</span>
               </div>
               <div class="iframe-wrap iframe-webapp">
                 <iframe
                   title="ระบบตรวจสอบการส่งงานและคะแนนเก็บ วิทยาศาสตร์ ป.5 เทอม 2/2569"
-                  src="https://script.google.com/macros/s/AKfycbxy2HqAC9tQxv9Tol_AU_UG8jhJiPOV5EDIsCbOrbndQSmtn0KrCPlCXjVp1i3kFHnW/exec"
+                  src="https://sci-p5-scores.vercel.app/"
                   loading="lazy"
                   allowfullscreen
                 ></iframe>
