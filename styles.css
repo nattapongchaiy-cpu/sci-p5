@@ -1022,7 +1022,13 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
+}
+
+.unit-detail-head .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .unit-detail-title {
