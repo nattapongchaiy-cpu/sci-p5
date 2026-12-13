@@ -363,22 +363,28 @@
           fileId: '1o50bOCpRle74hEayagNw5f_zJLMIugk-',
         },
       ],
-      subtitle: 'เอกสารหลักสูตรและแผนการจัดการเรียนรู้ ภาคเรียนที่ 1 (หน่วยที่ 1–4) จาก Google Drive',
+      blockTitle: '📄 เอกสารประกอบการเรียนและแผนการสอน (ดาวน์โหลด PDF)',
+      subtitle: 'ดาวน์โหลดเอกสารหลักสูตรและแผนการจัดการเรียนรู้ ภาคเรียนที่ 1 (หน่วยที่ 1–4) ตรงจาก Google Drive',
       folderUrl: CONFIG.DRIVE_ROOT_FOLDER,
+      folderLabel: '📂 เปิดโฟลเดอร์ Google Drive',
       worksheets: [
         {
           unit: 'เอกสารหลักสูตร',
-          type: 'PDF • ดูตัวอย่าง & ดาวน์โหลด',
+          type: 'PDF ดาวน์โหลดตรง (141 KB)',
           title: 'คำอธิบายรายวิชาและตัวชี้วัด ป.5 (27 ตัวชี้วัด)',
           desc: 'คำอธิบายรายวิชาและรายละเอียดตัวชี้วัดระหว่างทาง-ปลายทางครบทุกสาระ',
           fileId: '1TLpR_O3AsrMmtCLmOeJUVjjdf5d1P2F7',
+          noPreview: true,
+          downloadLabel: '⬇️ ดาวน์โหลด PDF',
         },
         {
           unit: 'เอกสารหลักสูตร',
-          type: 'PDF • ดูตัวอย่าง & ดาวน์โหลด',
+          type: 'PDF ดาวน์โหลดตรง (106 KB)',
           title: 'โครงสร้างรายวิชาวิทยาศาสตร์ ป.5 (80 ชม.)',
           desc: 'ตารางโครงสร้างรายวิชา สาระสำคัญ และเวลาเรียนครบทั้ง 7 หน่วยการเรียนรู้',
           fileId: '1PNQ_0vrjKDs_WOSvbHmy4blldo7JiUlm',
+          noPreview: true,
+          downloadLabel: '⬇️ ดาวน์โหลด PDF',
         },
         {
           unit: 'แผนการสอน เทอม 1',
@@ -387,6 +393,7 @@
           desc: 'ไฟล์รวมแผนการจัดการเรียนรู้วิชาวิทยาศาสตร์ ป.5 ภาคเรียนที่ 1 ครบหน่วยที่ 1–4 (ดาวน์โหลดตรง)',
           fileId: '1JrPHXkJzjA25ABv4wtp1OjiM5EnBPAT6',
           noPreview: true,
+          downloadLabel: '⬇️ ดาวน์โหลดแผนการสอน PDF',
         },
       ],
       videos: [
@@ -421,8 +428,10 @@
           fileId: '1ZNwx7clpshRxrjLhZpc7jgn5hdtVAg8Y',
         },
       ],
+      blockTitle: '📄 ใบงานและเอกสารประกอบการเรียน (ดูตัวอย่างใบงาน & ดาวน์โหลด PDF)',
       subtitle: 'ใบงาน PDF (ดูตัวอย่างและดาวน์โหลดได้ทันที) และแผนการจัดการเรียนรู้ ภาคเรียนที่ 2 (หน่วยที่ 5–7)',
       folderUrl: CONFIG.DRIVE_WORKSHEETS_FOLDER,
+      folderLabel: '📂 เปิดโฟลเดอร์ใบงาน Google Drive',
       worksheets: [
         {
           unit: 'หน่วยที่ 5',
@@ -452,6 +461,7 @@
           desc: 'ไฟล์รวมแผนการจัดการเรียนรู้วิชาวิทยาศาสตร์ ป.5 ภาคเรียนที่ 2 ครบหน่วยที่ 5–7 (ดาวน์โหลดตรง)',
           fileId: '1ELIq0S7TEyei1FfdnTIjEgG4Eqx_oJMh',
           noPreview: true,
+          downloadLabel: '⬇️ ดาวน์โหลดแผนการสอน PDF',
         },
       ],
       videos: [
@@ -560,6 +570,7 @@
     const pdfModalOpenTab = document.getElementById('pdfModalOpenTab');
 
     const videoGrid = document.getElementById('videoPlaceholderGrid');
+    const blockTitle = document.getElementById('resourceBlockTitle');
     const subtitle = document.getElementById('resourceTermSubtitle');
     const folderBtn = document.getElementById('resourceDriveFolderBtn');
     const quizBadge = document.getElementById('quizTermBadge');
@@ -613,7 +624,10 @@
       const dlEl = kind === 'slide' ? slidesPreviewDownload : wsPreviewDownload;
 
       if (!item || !item.fileId) {
+        if (kind === 'slide') activeSlideItem = null;
+        else activeWsItem = null;
         if (stage) stage.setAttribute('hidden', '');
+        if (frameEl) frameEl.src = 'about:blank';
         return;
       }
 
@@ -636,7 +650,7 @@
         .map((item, idx) => {
           let buttons = '';
           if (item.fileId && item.noPreview) {
-            buttons = `<a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">⬇️ ดาวน์โหลดแผนการสอน PDF</a>`;
+            buttons = `<a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">${item.downloadLabel || '⬇️ ดาวน์โหลด PDF'}</a>`;
           } else if (item.fileId) {
             buttons = `<button type="button" class="btn btn-sm btn-primary" data-preview-idx="${idx}">👁️ ดูตัวอย่าง</button>
                <a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">⬇️ ดาวน์โหลด</a>`;
@@ -678,8 +692,12 @@
       if (slidesSubtitle) slidesSubtitle.textContent = data.slidesSubtitle;
       renderInteractiveList(data.slides || [], 'slide', slidesGrid);
 
+      if (blockTitle && data.blockTitle) blockTitle.textContent = data.blockTitle;
       if (subtitle) subtitle.textContent = data.subtitle;
-      if (folderBtn) folderBtn.href = data.folderUrl;
+      if (folderBtn) {
+        folderBtn.href = data.folderUrl;
+        if (data.folderLabel) folderBtn.textContent = data.folderLabel;
+      }
       renderInteractiveList(data.worksheets || [], 'worksheet', wsGrid);
 
       if (videoGrid) {
