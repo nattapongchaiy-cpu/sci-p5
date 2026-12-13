@@ -1215,6 +1215,10 @@ code {
   background: rgba(6, 10, 26, 0.8);
 }
 
+.inline-preview-stage[hidden] {
+  display: none !important;
+}
+
 .preview-stage-bar {
   display: flex;
   align-items: center;
