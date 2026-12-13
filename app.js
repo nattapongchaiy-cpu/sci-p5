@@ -8,8 +8,7 @@
     // ใส่ Google Spreadsheet ID ของภาคเรียนที่ 1 เมื่อแปลงไฟล์เสร็จแล้ว (เช่น '1abc...')
     TERM1_SHEET_ID: '',
     TERM2_SHEET_ID: '1nhm8fqJrRcYzpW6_0UOBOPwaQ0JThMTWoSJDtdLJLRg',
-    DRIVE_TERM1_FOLDER: 'https://drive.google.com/drive/folders/1opUmhhnqaBskNzM35hJ9u2xiMcaSlTq8',
-    DRIVE_TERM2_FOLDER: 'https://drive.google.com/drive/folders/14e60pkZeSw9Vavc0zZcxnEbOlHUZ6_jV',
+    DRIVE_WORKSHEETS_FOLDER: 'https://drive.google.com/drive/folders/1e36jIwBXHNrR7jj_OQPuxHaUBjECz-Ww',
     DRIVE_SLIDES_FOLDER: 'https://drive.google.com/drive/folders/1ixzWVilCnMzzP6d7Ve4INs27aq6izLiM',
     DRIVE_ROOT_FOLDER: 'https://drive.google.com/drive/folders/1CMRu5q9ChcGc2nHqwdEr128yERGkkm8d',
   };
@@ -364,50 +363,30 @@
           fileId: '1o50bOCpRle74hEayagNw5f_zJLMIugk-',
         },
       ],
-      subtitle: 'สื่อการสอน แผนการเรียนรู้ และใบงานภาคเรียนที่ 1 (หน่วยที่ 1–4) จาก Google Drive',
-      folderUrl: CONFIG.DRIVE_TERM1_FOLDER,
+      subtitle: 'เอกสารหลักสูตรและแผนการจัดการเรียนรู้ ภาคเรียนที่ 1 (หน่วยที่ 1–4) จาก Google Drive',
+      folderUrl: CONFIG.DRIVE_ROOT_FOLDER,
       worksheets: [
         {
           unit: 'เอกสารหลักสูตร',
-          type: 'PDF ดาวน์โหลดตรง',
+          type: 'PDF • ดูตัวอย่าง & ดาวน์โหลด',
           title: 'คำอธิบายรายวิชาและตัวชี้วัด ป.5 (27 ตัวชี้วัด)',
           desc: 'คำอธิบายรายวิชาและรายละเอียดตัวชี้วัดระหว่างทาง-ปลายทางครบทุกสาระ',
           fileId: '1TLpR_O3AsrMmtCLmOeJUVjjdf5d1P2F7',
         },
         {
           unit: 'เอกสารหลักสูตร',
-          type: 'PDF ดาวน์โหลดตรง',
+          type: 'PDF • ดูตัวอย่าง & ดาวน์โหลด',
           title: 'โครงสร้างรายวิชาวิทยาศาสตร์ ป.5 (80 ชม.)',
           desc: 'ตารางโครงสร้างรายวิชา สาระสำคัญ และเวลาเรียนครบทั้ง 7 หน่วยการเรียนรู้',
           fileId: '1PNQ_0vrjKDs_WOSvbHmy4blldo7JiUlm',
         },
         {
-          unit: 'หน่วยที่ 1',
-          type: 'โฟลเดอร์สื่อการสอน',
-          title: 'เรียนรู้วิทยาศาสตร์ (กระบวนการทางวิทยาศาสตร์)',
-          desc: 'แผนและสื่อประกอบหน่วยที่ 1: กระบวนการและทักษะทางวิทยาศาสตร์',
-          folderUrl: CONFIG.DRIVE_TERM1_FOLDER,
-        },
-        {
-          unit: 'หน่วยที่ 2',
-          type: 'โฟลเดอร์สื่อการสอน',
-          title: 'แรงในชีวิตประจำวัน (แรงลัพธ์ & แรงเสียดทาน)',
-          desc: 'เอกสารและสื่อประกอบการเรียนเรื่องแรงลัพธ์และผลของแรงเสียดทาน',
-          folderUrl: CONFIG.DRIVE_TERM1_FOLDER,
-        },
-        {
-          unit: 'หน่วยที่ 3',
-          type: 'โฟลเดอร์สื่อการสอน',
-          title: 'พลังงานเสียง (เสียงสูง-ต่ำ ดัง-ค่อย)',
-          desc: 'สื่อประกอบการเรียนเรื่องการได้ยินเสียงผ่านตัวกลางและมลพิษทางเสียง',
-          folderUrl: CONFIG.DRIVE_TERM1_FOLDER,
-        },
-        {
-          unit: 'หน่วยที่ 4',
-          type: 'โฟลเดอร์สื่อการสอน',
-          title: 'การเปลี่ยนแปลงของสสาร',
-          desc: 'การเปลี่ยนสถานะ การละลาย การเปลี่ยนแปลงทางเคมี ผันกลับได้-ไม่ได้',
-          folderUrl: CONFIG.DRIVE_TERM1_FOLDER,
+          unit: 'แผนการสอน เทอม 1',
+          type: 'แผนการสอน • PDF (1.0 MB)',
+          title: 'แผนการจัดการเรียนรู้ ภาคเรียนที่ 1 (หน่วยที่ 1–4)',
+          desc: 'ไฟล์รวมแผนการจัดการเรียนรู้วิชาวิทยาศาสตร์ ป.5 ภาคเรียนที่ 1 ครบหน่วยที่ 1–4 (ดาวน์โหลดตรง)',
+          fileId: '1JrPHXkJzjA25ABv4wtp1OjiM5EnBPAT6',
+          noPreview: true,
         },
       ],
       videos: [
@@ -442,50 +421,37 @@
           fileId: '1ZNwx7clpshRxrjLhZpc7jgn5hdtVAg8Y',
         },
       ],
-      subtitle: 'ดาวน์โหลดใบงาน PDF ตรงจาก Google Drive สำหรับภาคเรียนที่ 2 (หน่วยที่ 5–7)',
-      folderUrl: CONFIG.DRIVE_TERM2_FOLDER,
+      subtitle: 'ใบงาน PDF (ดูตัวอย่างและดาวน์โหลดได้ทันที) และแผนการจัดการเรียนรู้ ภาคเรียนที่ 2 (หน่วยที่ 5–7)',
+      folderUrl: CONFIG.DRIVE_WORKSHEETS_FOLDER,
       worksheets: [
         {
           unit: 'หน่วยที่ 5',
-          type: 'ใบงานคู่ • PDF',
-          title: 'ใบงานคู่ หน่วยที่ 5 เรื่อง วัฏจักรน้ำ',
-          desc: 'กิจกรรมสร้างแบบจำลองและอธิบายการหมุนเวียนของน้ำในวัฏจักรน้ำ',
-          fileId: '1jfB22_IRDA9PGN8NQ4yFUDg6KpHJlTAP',
+          type: 'ใบงานคู่ • PDF (700 KB)',
+          title: 'ใบงานคู่ หน่วยที่ 5 เรื่อง Water Cycle • วัฏจักรน้ำ',
+          desc: 'กิจกรรมใบงานคู่สร้างแบบจำลองและอธิบายการหมุนเวียนของน้ำในวัฏจักรน้ำ (ฉบับอัปเดตใหม่)',
+          fileId: '1E6Xm6L-FpO1kpZyEqXG26o5jpPGO0xjR',
         },
         {
           unit: 'หน่วยที่ 5',
-          type: 'ใบงานเดี่ยว • PDF',
+          type: 'ใบงานเดี่ยว • PDF (75 KB)',
           title: 'ใบงานเดี่ยว หน่วยที่ 5 เรื่อง หยาดน้ำฟ้า',
           desc: 'สรุปกระบวนการเกิดฝน หิมะ ลูกเห็บ และความแตกต่างของเมฆ-หมอก-น้ำค้าง',
           fileId: '16FgCjsgfSQDi9A_5Kyx-T1B-UzsaoBCu',
         },
         {
           unit: 'หน่วยที่ 6',
-          type: 'ใบงานเดี่ยว • PDF',
+          type: 'ใบงานเดี่ยว • PDF (190 KB)',
           title: 'ใบงานเดี่ยว หน่วยที่ 6 เรื่อง ดาวฤกษ์ ดาวเคราะห์',
           desc: 'เปรียบเทียบลักษณะแสงและการมองเห็นระหว่างดาวฤกษ์กับดาวเคราะห์',
           fileId: '1KqfVr-HTgps6zW39WRqLh0cgABYTpOz3',
         },
         {
-          unit: 'หน่วยที่ 5',
-          type: 'เอกสารประกอบ • PDF',
-          title: 'ชุดแผนและใบความรู้ หน่วยที่ 5 แหล่งน้ำฯ',
-          desc: 'เนื้อหาแหล่งน้ำบนโลก การอนุรักษ์น้ำ เมฆ หมอก และวัฏจักรน้ำ',
-          fileId: '1EFur9XV1wFN7-X9Jw21e-MjRUrDlm-VC',
-        },
-        {
-          unit: 'หน่วยที่ 6',
-          type: 'เอกสารประกอบ • PDF',
-          title: 'ชุดแผนและใบความรู้ หน่วยที่ 6 ดาวบนท้องฟ้า',
-          desc: 'เนื้อหาดาวฤกษ์ ดาวเคราะห์ การใช้แผนที่ดาว และกลุ่มดาวฤกษ์',
-          fileId: '1yowRcJ5Jk7DsMU0ryUCuhm5osacGgRLp',
-        },
-        {
-          unit: 'หน่วยที่ 7',
-          type: 'เอกสารประกอบ • PDF',
-          title: 'ชุดแผนและใบความรู้ หน่วยที่ 7 สิ่งมีชีวิตฯ',
-          desc: 'ลักษณะทางพันธุกรรม การปรับตัว ความสัมพันธ์ และโซ่อาหาร',
-          fileId: '1llrKMmrUcZAj7Kr9X7UBP36nC1_0H8sl',
+          unit: 'แผนการสอน เทอม 2',
+          type: 'แผนการสอน • PDF (750 KB)',
+          title: 'แผนการจัดการเรียนรู้ ภาคเรียนที่ 2 (หน่วยที่ 5–7)',
+          desc: 'ไฟล์รวมแผนการจัดการเรียนรู้วิชาวิทยาศาสตร์ ป.5 ภาคเรียนที่ 2 ครบหน่วยที่ 5–7 (ดาวน์โหลดตรง)',
+          fileId: '1ELIq0S7TEyei1FfdnTIjEgG4Eqx_oJMh',
+          noPreview: true,
         },
       ],
       videos: [
@@ -668,13 +634,18 @@
       if (!gridEl) return;
       gridEl.innerHTML = items
         .map((item, idx) => {
-          const buttons = item.fileId
-            ? `<button type="button" class="btn btn-sm btn-primary" data-preview-idx="${idx}">👁️ ดูตัวอย่าง</button>
-               <a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">⬇️ ดาวน์โหลด</a>`
-            : `<a href="${item.folderUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">📂 เปิดโฟลเดอร์ Drive</a>`;
+          let buttons = '';
+          if (item.fileId && item.noPreview) {
+            buttons = `<a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">⬇️ ดาวน์โหลดแผนการสอน PDF</a>`;
+          } else if (item.fileId) {
+            buttons = `<button type="button" class="btn btn-sm btn-primary" data-preview-idx="${idx}">👁️ ดูตัวอย่าง</button>
+               <a href="${drivePdfDownload(item.fileId)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">⬇️ ดาวน์โหลด</a>`;
+          } else {
+            buttons = `<a href="${item.folderUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">📂 เปิดโฟลเดอร์ Drive</a>`;
+          }
 
           return `
-            <article class="worksheet-card" data-file-id="${item.fileId || ''}">
+            <article class="worksheet-card" data-file-id="${item.noPreview ? '' : item.fileId || ''}">
               <div>
                 <div class="ws-top">
                   <span class="ws-unit">${item.unit}</span>
@@ -691,14 +662,14 @@
       gridEl.querySelectorAll('[data-preview-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = items[Number(btn.dataset.previewIdx)];
-          if (!item) return;
+          if (!item || item.noPreview) return;
           setInlinePreview(kind, item, gridEl);
           const stage = kind === 'slide' ? slidesPreviewStage : wsPreviewStage;
           stage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       });
 
-      const firstPdf = items.find((i) => i.fileId);
+      const firstPdf = items.find((i) => i.fileId && !i.noPreview);
       setInlinePreview(kind, firstPdf || null, gridEl);
     }
 
